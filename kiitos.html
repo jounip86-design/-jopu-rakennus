@@ -8,8 +8,103 @@
 
   <meta name="description" content="Kiitos tarjouspyynnöstäsi. JOPU Rakennus ottaa sinuun yhteyttä mahdollisimman pian.">
 
+  <meta name="robots" content="noindex,follow">
+
+  <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
 
+  <!-- Google Ads -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag(){
+      dataLayer.push(arguments);
+    }
+
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+
+    let jopuAdsLoaded = false;
+    let jopuAdsAllowed = false;
+    let jopuLeadSent = false;
+
+    function jopuAdsConsent(allow){
+
+      jopuAdsAllowed = allow;
+
+      gtag('consent', 'update', {
+        ad_storage: allow ? 'granted' : 'denied',
+        ad_user_data: allow ? 'granted' : 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+
+      if(!allow) return;
+
+      if(!jopuAdsLoaded){
+
+        jopuAdsLoaded = true;
+
+        const script = document.createElement('script');
+
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18414126629';
+
+        document.head.appendChild(script);
+
+        gtag('js', new Date());
+
+        gtag('config', 'AW-18414126629', {
+          allow_ad_personalization_signals: false
+        });
+
+      }
+
+      jopuTrackLead();
+    }
+
+    function jopuTrackLead(){
+
+      if(!jopuAdsAllowed || jopuLeadSent) return;
+
+      let fromFormSubmit = false;
+
+      try {
+        const ref = new URL(document.referrer);
+        fromFormSubmit =
+          ref.hostname === 'formsubmit.co' ||
+          ref.hostname.endsWith('.formsubmit.co');
+      } catch(e){}
+
+      if(!fromFormSubmit) return;
+
+      const navigation =
+        performance.getEntriesByType('navigation')[0];
+
+      if(navigation &&
+         (navigation.type === 'reload' ||
+          navigation.type === 'back_forward')) return;
+
+      jopuLeadSent = true;
+
+      gtag('event', 'conversion', {
+        send_to: 'AW-18414126629/rhUECK35tcwdEKWMxcxE'
+      });
+
+    }
+
+    try {
+      if(localStorage.getItem('jopu_ads_consent') === 'yes'){
+        jopuAdsConsent(true);
+      }
+    } catch(e){}
+  </script>
+
+  <!-- Vercel Analytics -->
   <script>
     window.va = window.va || function () {
       (window.vaq = window.vaq || []).push(arguments);
@@ -17,6 +112,7 @@
   </script>
 
   <script defer src="/_vercel/insights/script.js"></script>
+
 </head>
 
 <body>
@@ -36,6 +132,7 @@
       <a href="index.html">Etusivu</a>
       <a href="palvelut.html">Palvelut</a>
       <a href="referenssit.html">Referenssit</a>
+      <a href="arvostelut.html">Arvostelut</a>
       <a href="meista.html">Meistä</a>
       <a href="yhteystiedot.html">Yhteystiedot</a>
     </nav>
@@ -54,11 +151,12 @@
     <a href="index.html">Etusivu</a>
     <a href="palvelut.html">Palvelut</a>
     <a href="referenssit.html">Referenssit</a>
+    <a href="arvostelut.html">Arvostelut</a>
     <a href="meista.html">Meistä</a>
     <a href="yhteystiedot.html">Yhteystiedot</a>
   </div>
-</header>
 
+</header>
 
 <main>
 
@@ -77,6 +175,7 @@
     </p>
 
     <div class="actions">
+
       <a class="btn" href="index.html">
         Takaisin etusivulle →
       </a>
@@ -84,11 +183,11 @@
       <a class="btn dark" href="tel:+358400464551">
         Soita meille
       </a>
+
     </div>
 
   </div>
 </section>
-
 
 <section class="section">
   <div class="container">
@@ -110,12 +209,12 @@
 
 </main>
 
-
 <footer class="footer">
 
   <div class="container footer-grid">
 
     <div>
+
       <a class="brand" href="index.html">
         <span class="brandmark"></span>
         <span>
@@ -127,15 +226,16 @@
       <p>
         Rakentamista ja remontointia Turun seudulla.
       </p>
+
     </div>
 
-
     <div>
+
       <h4>Yhteys</h4>
 
       <p>
         <a href="tel:+358400464551">
-          0400464551
+          040 046 4551
         </a>
       </p>
 
@@ -146,16 +246,18 @@
       </p>
 
       <p>Turku</p>
+
     </div>
 
-
     <div>
+
       <h4>Palvelualue</h4>
       <p>Turku ja lähialueet</p>
+
     </div>
 
-
     <div>
+
       <h4>Sivut</h4>
 
       <p>
@@ -175,11 +277,183 @@
           Tietosuoja
         </a>
       </p>
+
+      <p>
+        <button
+          id="jopu-cookie-settings"
+          type="button"
+          style="background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0;">
+          Evästeasetukset
+        </button>
+      </p>
+
     </div>
 
   </div>
 
 </footer>
+
+<!-- Evästeasetukset -->
+
+<section
+  id="jopu-consent"
+  aria-label="Evästeasetukset"
+  hidden
+  style="position:fixed;bottom:15px;left:15px;right:15px;max-width:600px;margin:auto;background:#14191d;color:#fff;border:1px solid #ffcf24;border-radius:12px;padding:22px;z-index:99999;box-shadow:0 8px 30px #0008;">
+
+  <h3 style="color:#ffcf24;margin:0 0 10px;">
+    Evästeasetukset
+  </h3>
+
+  <p style="font-size:14px;line-height:1.6;">
+    Käytämme suostumuksellasi Google Ads -seurantaa
+    mainontamme tehokkuuden mittaamiseen.
+    Voit hyväksyä tai hylätä seurannan.
+  </p>
+
+  <p>
+    <a href="tietosuoja.html" style="color:#ffcf24;">
+      Lue tietosuojaseloste
+    </a>
+  </p>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+
+    <button
+      id="jopu-consent-accept"
+      type="button"
+      style="flex:1;background:#ffcf24;color:#111;border:0;padding:13px;border-radius:6px;font-weight:700;cursor:pointer;">
+      Hyväksy
+    </button>
+
+    <button
+      id="jopu-consent-reject"
+      type="button"
+      style="flex:1;background:#ffcf24;color:#111;border:0;padding:13px;border-radius:6px;font-weight:700;cursor:pointer;">
+      Hylkää
+    </button>
+
+  </div>
+
+</section>
+
+<script>
+
+  const consentBox =
+    document.getElementById('jopu-consent');
+
+  let savedConsent = null;
+
+  try {
+    savedConsent =
+      localStorage.getItem('jopu_ads_consent');
+  } catch(e){}
+
+  if(savedConsent !== 'yes' && savedConsent !== 'no'){
+    consentBox.hidden = false;
+  }
+
+  function saveConsent(allow){
+
+    try {
+      localStorage.setItem(
+        'jopu_ads_consent',
+        allow ? 'yes' : 'no'
+      );
+    } catch(e){}
+
+    jopuAdsConsent(allow);
+    consentBox.hidden = true;
+
+  }
+
+  document
+    .getElementById('jopu-consent-accept')
+    .addEventListener('click', function(){
+      saveConsent(true);
+    });
+
+  document
+    .getElementById('jopu-consent-reject')
+    .addEventListener('click', function(){
+      saveConsent(false);
+    });
+
+  document
+    .getElementById('jopu-cookie-settings')
+    .addEventListener('click', function(){
+      consentBox.hidden = false;
+    });
+
+  // Google Ads -yhteydenottokonversiot
+
+  document.addEventListener('click', function(event){
+
+    const link = event.target.closest('a[href]');
+
+    if(!link || !jopuAdsAllowed || event.defaultPrevented) return;
+
+    const href = link.getAttribute('href');
+    let conversion = null;
+
+    if(href.startsWith('tel:')){
+
+      conversion = {
+        send_to: 'AW-18414126629/BFU8CPf0rswdEKWMxcxE',
+        value: 1.0,
+        currency: 'EUR'
+      };
+
+    } else if(href.startsWith('mailto:')){
+
+      conversion = {
+        send_to: 'AW-18414126629/BsohCP30rswdEKWMxcxE'
+      };
+
+    } else if(/^https:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(href)){
+
+      conversion = {
+        send_to: 'AW-18414126629/XC0ECPr0rswdEKWMxcxE'
+      };
+
+    }
+
+    if(!conversion) return;
+
+    if(link.target === '_blank' ||
+       event.ctrlKey ||
+       event.metaKey ||
+       event.shiftKey ||
+       event.altKey){
+
+      gtag('event', 'conversion', conversion);
+      return;
+
+    }
+
+    event.preventDefault();
+
+    let navigated = false;
+
+    function navigate(){
+
+      if(navigated) return;
+
+      navigated = true;
+      window.location.href = href;
+
+    }
+
+    conversion.event_callback = navigate;
+    conversion.event_timeout = 800;
+
+    gtag('event', 'conversion', conversion);
+
+    setTimeout(navigate, 800);
+
+  });
+
+</script>
 
 <script src="app.js"></script>
 
