@@ -4,24 +4,142 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
 
-  <title>Tietosuojaseloste | JOPU Rakennus</title>
+  <title>Tietosuojaseloste | JOPU Rakennus Oy</title>
 
-  <meta name="description" content="JOPU Rakennuksen tietosuojaseloste ja tiedot henkilötietojen käsittelystä.">
+  <meta name="description" content="JOPU Rakennus Oy:n tietosuojaseloste, henkilötietojen käsittely, evästeet ja asiakkaiden tietosuojaoikeudet.">
 
+  <link rel="canonical" href="https://www.jopurakennus.fi/tietosuoja.html">
+  <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
 
+  <style>
+
+    .privacy-content{
+      max-width:900px;
+      margin:auto;
+    }
+
+    .privacy-content h2{
+      color:#ffcf24;
+      font-size:26px;
+      margin-top:40px;
+      margin-bottom:15px;
+    }
+
+    .privacy-content p,
+    .privacy-content li{
+      color:#d2d7da;
+      line-height:1.8;
+      font-size:16px;
+    }
+
+    .privacy-content a{
+      color:#ffcf24;
+      overflow-wrap:anywhere;
+    }
+
+    .privacy-content li{
+      margin-bottom:8px;
+    }
+
+    .privacy-box{
+      background:#14191d;
+      border:1px solid #343a40;
+      border-radius:12px;
+      padding:25px;
+      margin:25px 0;
+    }
+
+    .privacy-date{
+      color:#aeb6bb;
+      font-size:14px;
+      margin-top:20px;
+    }
+
+  </style>
+
+  <!-- Google Ads: vain suostumuksella -->
+
   <script>
-    window.va = window.va || function () {
+
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag(){
+      dataLayer.push(arguments);
+    }
+
+    gtag('consent','default',{
+      ad_storage:'denied',
+      ad_user_data:'denied',
+      ad_personalization:'denied',
+      analytics_storage:'denied'
+    });
+
+    let jopuAdsLoaded = false;
+    let jopuAdsAllowed = false;
+
+    function jopuAdsConsent(allow){
+
+      jopuAdsAllowed = allow;
+
+      gtag('consent','update',{
+        ad_storage:allow?'granted':'denied',
+        ad_user_data:allow?'granted':'denied',
+        ad_personalization:'denied',
+        analytics_storage:'denied'
+      });
+
+      if(allow && !jopuAdsLoaded){
+
+        jopuAdsLoaded = true;
+
+        gtag('js',new Date());
+
+        gtag('config','AW-18414126629',{
+          allow_ad_personalization_signals:false
+        });
+
+        const script = document.createElement('script');
+
+        script.async = true;
+
+        script.src =
+          'https://www.googletagmanager.com/gtag/js?id=AW-18414126629';
+
+        document.head.appendChild(script);
+
+      }
+
+    }
+
+    try{
+
+      if(localStorage.getItem('jopu_ads_consent') === 'yes'){
+        jopuAdsConsent(true);
+      }
+
+    }catch(e){}
+
+  </script>
+
+  <!-- Vercel Analytics -->
+
+  <script>
+
+    window.va = window.va || function(){
       (window.vaq = window.vaq || []).push(arguments);
     };
+
   </script>
 
   <script defer src="/_vercel/insights/script.js"></script>
+
 </head>
 
 <body>
 
 <header class="topbar">
+
   <div class="container nav">
 
     <a class="brand" href="index.html">
@@ -32,165 +150,532 @@
       </span>
     </a>
 
-    <nav class="links">
+    <nav class="links" aria-label="Päävalikko">
+
       <a href="index.html">Etusivu</a>
       <a href="palvelut.html">Palvelut</a>
       <a href="referenssit.html">Referenssit</a>
+      <a href="arvostelut.html">Arvostelut</a>
       <a href="meista.html">Meistä</a>
       <a href="yhteystiedot.html">Yhteystiedot</a>
+
     </nav>
 
     <a class="btn" href="yhteystiedot.html">
       Pyydä tarjous →
     </a>
 
-    <button class="hamb" aria-label="Avaa valikko">
+    <button
+      class="hamb"
+      type="button"
+      aria-label="Avaa valikko"
+      aria-expanded="false"
+      aria-controls="mobile-menu">
+
       ☰
+
     </button>
 
   </div>
 
-  <div class="mobile-menu">
+  <div class="mobile-menu" id="mobile-menu">
+
     <a href="index.html">Etusivu</a>
     <a href="palvelut.html">Palvelut</a>
     <a href="referenssit.html">Referenssit</a>
+    <a href="arvostelut.html">Arvostelut</a>
     <a href="meista.html">Meistä</a>
     <a href="yhteystiedot.html">Yhteystiedot</a>
-  </div>
-</header>
 
+  </div>
+
+</header>
 
 <main>
 
 <section class="subhero">
+
   <div class="container">
 
     <div class="eyebrow">
-      JOPU Rakennus
+      JOPU RAKENNUS OY
     </div>
 
     <h1>Tietosuojaseloste</h1>
 
     <p class="lead">
-      Tässä kerromme, miten tarjouspyyntöjen ja yhteydenottojen
-      yhteydessä annettuja henkilötietoja käsitellään.
+      Asiakkaidemme yksityisyys on meille tärkeää.
+      Tässä selosteessa kerromme, miten käsittelemme
+      henkilötietoja ja käytämme verkkosivuston
+      analytiikkaa sekä mainonnan mittausta.
+    </p>
+
+    <p class="privacy-date">
+      Päivitetty 14.12.2026
     </p>
 
   </div>
+
 </section>
 
-
 <section class="section">
-  <div class="container">
 
-    <h2>Rekisterinpitäjä</h2>
+  <div class="container privacy-content">
+
+    <h2>1. Rekisterinpitäjä</h2>
+
+    <div class="privacy-box">
+
+      <p><strong>JOPU Rakennus Oy</strong></p>
+
+      <p>Y-tunnus: 3663775-9</p>
+
+      <p>Kotipaikka: Turku, Varsinais-Suomi</p>
+
+      <p>
+        Sähköposti:
+        <a href="mailto:jopurakennus@gmail.com">
+          jopurakennus@gmail.com
+        </a>
+      </p>
+
+      <p>
+        Puhelin:
+        <a href="tel:+358400464551">
+          040 046 4551
+        </a>
+      </p>
+
+      <p>
+        Verkkosivusto:
+        <a href="https://www.jopurakennus.fi">
+          www.jopurakennus.fi
+        </a>
+      </p>
+
+    </div>
+
+    <h2>2. Kerättävät henkilötiedot</h2>
 
     <p>
-      JOPU Rakennus
+      Tarjouspyyntöjen, yhteydenottojen ja asiakassuhteiden
+      yhteydessä voidaan käsitellä seuraavia tietoja:
+    </p>
+
+    <ul>
+
+      <li>Asiakkaan nimi</li>
+      <li>Puhelinnumero</li>
+      <li>Sähköpostiosoite</li>
+      <li>Kohteen osoite tai paikkakunta</li>
+      <li>Asiakastyyppi</li>
+      <li>Remontin tai rakennustyön tyyppi</li>
+      <li>Kohteen koko</li>
+      <li>Toivottu toteutusajankohta</li>
+      <li>Asiakkaan antamat projektitiedot</li>
+      <li>Asiakassuhteeseen liittyvät sopimus- ja laskutustiedot</li>
+
+    </ul>
+
+    <p>
+      Tiedot saadaan pääasiassa asiakkaalta itseltään
+      tarjouspyyntölomakkeen, sähköpostin, puhelimen,
+      WhatsAppin tai muun yhteydenoton kautta.
+    </p>
+
+    <h2>3. Henkilötietojen käyttötarkoitus</h2>
+
+    <p>Henkilötietoja käytetään seuraaviin tarkoituksiin:</p>
+
+    <ul>
+
+      <li>Tarjouspyyntöjen käsittely</li>
+      <li>Asiakkaaseen yhteyden ottaminen</li>
+      <li>Tarjousten laatiminen</li>
+      <li>Remontti- ja rakennustöiden suunnittelu</li>
+      <li>Sopimusten toteuttaminen</li>
+      <li>Asiakassuhteiden hoitaminen</li>
+      <li>Laskutus ja kirjanpito</li>
+      <li>Verkkosivuston toiminnan kehittäminen</li>
+      <li>Mainonnan tehokkuuden mittaaminen suostumuksella</li>
+
+    </ul>
+
+    <h2>4. Henkilötietojen käsittelyn oikeusperuste</h2>
+
+    <p>
+      Tarjouspyyntöjen käsittely perustuu asiakkaan
+      pyynnöstä tehtäviin sopimusta edeltäviin toimenpiteisiin.
+      Asiakassuhteen aikana tietojen käsittely voi perustua
+      sopimuksen toteuttamiseen.
     </p>
 
     <p>
-      Sähköposti:
-      <a href="mailto:jopurakennus@gmail.com">
-        jopurakennus@gmail.com
+      Kirjanpitoon ja laskutukseen liittyviä tietoja
+      käsitellään lakisääteisten velvoitteiden perusteella.
+    </p>
+
+    <p>
+      Verkkosivuston tietoturvaan, tekniseen toimintaan
+      ja asiakaspalveluun liittyvä käsittely voi perustua
+      rekisterinpitäjän oikeutettuun etuun.
+    </p>
+
+    <p>
+      Google Ads -mainonnan mittaus perustuu käyttäjän
+      antamaan suostumukseen.
+    </p>
+
+    <h2>5. Tarjouspyyntölomake ja sähköpostipalvelut</h2>
+
+    <p>
+      Verkkosivuston tarjouspyyntölomakkeella annetut
+      tiedot välitetään Vercelin palvelinrajapinnan kautta
+      Resend-sähköpostipalveluun, joka toimittaa
+      tarjouspyynnön JOPU Rakennus Oy:n sähköpostiin.
+    </p>
+
+    <p>
+      Tarjouspyyntöjen vastaanottamiseen ja käsittelyyn
+      käytetään Google Gmail -sähköpostipalvelua.
+    </p>
+
+    <p>
+      Lomakkeen lähettämiseen ei edellytetä
+      Google Ads -mainonnan seurannan hyväksymistä.
+    </p>
+
+    <p>Palveluntarjoajien tietosuojatiedot:</p>
+
+    <ul>
+
+      <li>
+        <a href="https://resend.com/legal/privacy-policy"
+           target="_blank"
+           rel="noopener noreferrer">
+          Resend – tietosuojaseloste
+        </a>
+      </li>
+
+      <li>
+        <a href="https://vercel.com/legal/privacy-policy"
+           target="_blank"
+           rel="noopener noreferrer">
+          Vercel – tietosuojaseloste
+        </a>
+      </li>
+
+      <li>
+        <a href="https://policies.google.com/privacy?hl=fi"
+           target="_blank"
+           rel="noopener noreferrer">
+          Google – tietosuojakäytäntö
+        </a>
+      </li>
+
+    </ul>
+
+    <h2>6. Henkilötietojen säilyttäminen</h2>
+
+    <p>
+      Tarjouspyyntöihin liittyviä henkilötietoja säilytetään
+      niin kauan kuin niiden käsittely on tarpeellista
+      tarjouspyynnön, mahdollisen asiakassuhteen tai
+      oikeudellisten vaatimusten kannalta.
+    </p>
+
+    <p>
+      Tarpeettomat henkilötiedot poistetaan, kun niiden
+      säilyttämiselle ei enää ole perustetta.
+    </p>
+
+    <p>
+      Kirjanpitoaineistoa ja laskutustietoja säilytetään
+      kirjanpitolain ja muiden sovellettavien lakien
+      edellyttämien säilytysaikojen mukaisesti.
+    </p>
+
+    <h2>7. Tietojen luovuttaminen ja siirtäminen</h2>
+
+    <p>
+      Henkilötietoja ei myydä ulkopuolisille.
+    </p>
+
+    <p>
+      Tietoja voidaan käsitellä palvelun toteuttamiseksi
+      verkkosivuston, sähköpostin, kirjanpidon ja muiden
+      tarpeellisten palveluntarjoajien järjestelmissä.
+    </p>
+
+    <p>
+      Tietoja voidaan luovuttaa myös viranomaisille,
+      mikäli laki sitä edellyttää.
+    </p>
+
+    <p>
+      Käytettävien kansainvälisten palveluntarjoajien
+      vuoksi henkilötietoja voidaan käsitellä myös
+      EU- ja ETA-alueen ulkopuolella.
+    </p>
+
+    <p>
+      Tällaisiin siirtoihin sovelletaan tietosuoja-asetuksen
+      mukaisia siirtoperusteita ja suojatoimia, kuten
+      soveltuvaa tietosuojan riittävyyttä koskevaa päätöstä
+      tai Euroopan komission hyväksymiä vakiosopimuslausekkeita.
+    </p>
+
+    <h2>8. Henkilötietojen suojaaminen</h2>
+
+    <p>
+      Henkilötietoja suojataan asianmukaisilla teknisillä
+      ja organisatorisilla toimenpiteillä.
+    </p>
+
+    <p>
+      Verkkosivuston tiedonsiirto tapahtuu salatun
+      HTTPS-yhteyden kautta. Tarjouspyyntöjen lähettämiseen
+      käytettävät salaiset palveluavaimet säilytetään
+      palvelinympäristössä, eivätkä ne ole verkkosivuston
+      käyttäjien nähtävissä.
+    </p>
+
+    <p>
+      Henkilötietojen käyttö rajataan henkilöihin,
+      joiden tehtävät edellyttävät tietojen käsittelyä.
+    </p>
+
+    <h2>9. Verkkosivuston analytiikka</h2>
+
+    <p>
+      Verkkosivustolla käytetään Vercel Web Analytics
+      -palvelua kävijämäärien, sivulatausten ja
+      verkkosivuston toiminnan seuraamiseen.
+    </p>
+
+    <p>
+      Vercel Web Analytics toimii ilman perinteisiä
+      seurantaevästeitä. Palvelun avulla kerättyjä
+      tilastotietoja käytetään verkkosivuston
+      toiminnan ja käyttökokemuksen kehittämiseen.
+    </p>
+
+    <p>
+      Verkkosivuston teknisen toiminnan yhteydessä
+      palveluntarjoajat voivat käsitellä myös
+      teknisiä loki- ja yhteystietoja.
+    </p>
+
+    <h2>10. Google Ads ja mainonnan mittaus</h2>
+
+    <p>
+      Verkkosivustolla käytetään Google Ads
+      -konversioseurantaa mainonnan tehokkuuden
+      mittaamiseen käyttäjän suostumuksella.
+    </p>
+
+    <p>Seurannassa voidaan mitata seuraavia tapahtumia:</p>
+
+    <ul>
+
+      <li>Onnistunut tarjouspyynnön lähettäminen</li>
+      <li>Puhelinnumeron klikkaaminen</li>
+      <li>Sähköpostilinkin klikkaaminen</li>
+      <li>WhatsApp-yhteydenottolinkin klikkaaminen</li>
+
+    </ul>
+
+    <p>
+      Google Ads voi käsitellä esimerkiksi evästeitä,
+      mainosklikkausten tunnisteita, selaintietoja,
+      IP-osoitteita ja tapahtumatietoja.
+    </p>
+
+    <p>
+      Tarjouspyyntölomakkeeseen kirjoitettuja nimiä,
+      puhelinnumeroita, sähköpostiosoitteita tai
+      projektikuvauksia ei lähetetä tämän lomakkeen
+      konversioseurannan yhteydessä Google Adsille.
+    </p>
+
+    <p>
+      Mainonnan personointi on sivuston Google Ads
+      -suostumusasetuksissa estetty.
+    </p>
+
+    <p>
+      Lisätietoja:
+      <a href="https://policies.google.com/technologies/ads?hl=fi"
+         target="_blank"
+         rel="noopener noreferrer">
+        Googlen mainontateknologiat
       </a>
     </p>
 
+    <h2>11. Evästeet ja suostumuksen hallinta</h2>
+
     <p>
-      Puhelin:
-      <a href="tel:+358400464551">
-        0400464551
+      Käyttäjä voi hyväksyä tai hylätä Google Ads
+      -mainonnan mittauksen verkkosivuston
+      evästeasetuksista.
+    </p>
+
+    <p>
+      Käyttäjän valinta tallennetaan selaimen
+      paikalliseen tallennustilaan nimellä
+      jopu_ads_consent, jotta valinta voidaan
+      muistaa seuraavilla vierailukerroilla.
+    </p>
+
+    <p>
+      Suostumuksen voi peruuttaa tai sitä voi
+      muuttaa milloin tahansa.
+      Suostumuksen peruuttaminen ei vaikuta
+      ennen peruuttamista tapahtuneen käsittelyn
+      lainmukaisuuteen.
+    </p>
+
+    <div class="privacy-box">
+
+      <h3 style="color:#ffcf24;margin-top:0;">
+        Hallitse evästeasetuksiasi
+      </h3>
+
+      <p id="jopu-consent-status">
+        Voit muuttaa mainonnan mittausta koskevaa
+        valintaasi alla olevasta painikkeesta.
+      </p>
+
+      <button
+        class="btn"
+        id="jopu-open-consent"
+        type="button">
+
+        Muuta evästeasetuksia →
+
+      </button>
+
+    </div>
+
+    <h2>12. Ulkopuoliset palvelut ja linkit</h2>
+
+    <p>
+      Verkkosivustolla voi olla linkkejä WhatsAppiin,
+      Facebookiin, Google-yritysprofiiliin ja muihin
+      ulkopuolisiin palveluihin.
+    </p>
+
+    <p>
+      Siirryttäessä ulkopuoliseen palveluun sovelletaan
+      kyseisen palveluntarjoajan omia tietosuoja-
+      ja käyttöehtoja.
+    </p>
+
+    <h2>13. Rekisteröidyn oikeudet</h2>
+
+    <p>
+      Sinulla on sovellettavan tietosuojalainsäädännön
+      mukaisesti oikeus:
+    </p>
+
+    <ul>
+
+      <li>Saada pääsy itseäsi koskeviin henkilötietoihin</li>
+      <li>Pyytää virheellisten tietojen oikaisemista</li>
+      <li>Pyytää henkilötietojen poistamista</li>
+      <li>Pyytää henkilötietojen käsittelyn rajoittamista</li>
+      <li>Vastustaa henkilötietojen käsittelyä</li>
+      <li>Saada tiedot siirrettyä järjestelmästä toiseen soveltuvissa tilanteissa</li>
+      <li>Peruuttaa antamasi suostumus</li>
+      <li>Tehdä valitus tietosuojaviranomaiselle</li>
+
+    </ul>
+
+    <p>
+      Oikeuksien toteuttamiseen voivat vaikuttaa
+      lakisääteiset tietojen säilyttämisvelvollisuudet
+      ja muut tietosuoja-asetuksessa määritellyt ehdot.
+    </p>
+
+    <p>
+      Suomessa valvontaviranomaisena toimii
+      tietosuojavaltuutetun toimisto.
+    </p>
+
+    <p>
+      <a href="https://tietosuoja.fi"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        www.tietosuoja.fi
+
       </a>
     </p>
 
-
-    <h2>Kerättävät tiedot</h2>
-
-    <p>
-      Tarjouspyynnön tai yhteydenoton yhteydessä voimme kerätä
-      asiakkaan nimen, puhelinnumeron, sähköpostiosoitteen,
-      kohteen paikkakunnan, työn tyypin, toivotun ajankohdan
-      sekä asiakkaan itse antamat tiedot projektista.
-    </p>
-
-
-    <h2>Henkilötietojen käyttötarkoitus</h2>
+    <h2>14. Tietosuojaselosteen muuttaminen</h2>
 
     <p>
-      Tietoja käytetään tarjouspyyntöjen käsittelyyn,
-      asiakkaaseen yhteyden ottamiseen, työn suunnitteluun
-      sekä mahdollisen asiakassuhteen hoitamiseen.
-    </p>
-
-
-    <h2>Tietojen säilytys</h2>
-
-    <p>
-      Tietoja säilytetään vain niin kauan kuin se on
-      tarjouspyynnön, asiakassuhteen tai lakisääteisten
-      velvoitteiden kannalta tarpeellista.
-    </p>
-
-
-    <h2>Tietojen luovuttaminen</h2>
-
-    <p>
-      Henkilötietoja ei myydä tai luovuteta ulkopuolisille
-      markkinointitarkoituksiin. Tietoja voidaan käsitellä
-      verkkosivuston ja sähköpostin teknisten palveluntarjoajien
-      järjestelmissä palvelun toteuttamiseksi.
-    </p>
-
-
-    <h2>Verkkosivuston analytiikka</h2>
-
-    <p>
-      Sivustolla voidaan käyttää kävijämäärien ja sivuston
-      toiminnan seuraamiseen teknistä analytiikkaa.
-      Tietoja käytetään verkkosivuston kehittämiseen.
-    </p>
-
-
-    <h2>Omat oikeutesi</h2>
-
-    <p>
-      Voit pyytää tietoa siitä, mitä sinua koskevia tietoja
-      käsittelemme, sekä pyytää virheellisten tietojen
-      oikaisemista tai tietojen poistamista silloin,
-      kun niiden säilyttämiselle ei ole perustetta.
-    </p>
-
-
-    <h2>Yhteydenotot tietosuoja-asioissa</h2>
-
-    <p>
-      Tietosuojaa koskevissa kysymyksissä voit ottaa yhteyttä:
+      JOPU Rakennus Oy voi päivittää tätä
+      tietosuojaselostetta palveluiden,
+      verkkosivuston toiminnan tai
+      lainsäädännön muuttuessa.
     </p>
 
     <p>
-      <a href="mailto:jopurakennus@gmail.com">
-        jopurakennus@gmail.com
-      </a>
+      Ajantasainen tietosuojaseloste on aina
+      saatavilla tällä verkkosivulla.
     </p>
 
+    <h2>15. Yhteydenotot tietosuoja-asioissa</h2>
+
+    <div class="privacy-box">
+
+      <p>
+        Henkilötietojen käsittelyä koskevissa
+        kysymyksissä ja tietosuojapyynnöissä
+        voit ottaa yhteyttä:
+      </p>
+
+      <p><strong>JOPU Rakennus Oy</strong></p>
+
+      <p>
+        <a href="mailto:jopurakennus@gmail.com">
+          jopurakennus@gmail.com
+        </a>
+      </p>
+
+      <p>
+        <a href="tel:+358400464551">
+          040 046 4551
+        </a>
+      </p>
+
+    </div>
 
     <div class="actions">
+
       <a class="btn" href="index.html">
         Takaisin etusivulle →
       </a>
+
+      <a class="btn dark" href="yhteystiedot.html">
+        Ota yhteyttä →
+      </a>
+
     </div>
 
   </div>
+
 </section>
 
 </main>
-
 
 <footer class="footer">
 
   <div class="container footer-grid">
 
     <div>
+
       <a class="brand" href="index.html">
 
         <span class="brandmark"></span>
@@ -202,18 +687,19 @@
 
       </a>
 
-      <p>
-        Rakentamista ja remontointia Turun seudulla.
-      </p>
+      <p>JOPU Rakennus Oy</p>
+      <p>Y-tunnus: 3663775-9</p>
+      <p>20 vuoden rakennusalan kokemus.</p>
+
     </div>
 
-
     <div>
-      <h4>Yhteys</h4>
+
+      <h4>Yhteystiedot</h4>
 
       <p>
         <a href="tel:+358400464551">
-          0400464551
+          040 046 4551
         </a>
       </p>
 
@@ -223,45 +709,289 @@
         </a>
       </p>
 
-      <p>Turku</p>
+      <p>Turku, Varsinais-Suomi</p>
+
+      <p>
+        <a href="https://wa.me/358400464551"
+           target="_blank"
+           rel="noopener noreferrer">
+          WhatsApp
+        </a>
+      </p>
+
     </div>
 
-
     <div>
-      <h4>Palvelualue</h4>
 
-      <p>
-        Turku ja lähialueet
-      </p>
+      <h4>Palvelut</h4>
+
+      <p><a href="sisaremontit.html">Sisäremontit</a></p>
+      <p><a href="tasoitustyot.html">Tasoitustyöt</a></p>
+      <p><a href="sisamaalaus.html">Sisämaalaus</a></p>
+      <p><a href="ulkomaalaus.html">Ulkomaalaus</a></p>
+      <p><a href="kattomaalaus.html">Kattomaalaus</a></p>
+
     </div>
 
-
     <div>
-      <h4>Sivut</h4>
+
+      <h4>Yritys</h4>
+
+      <p><a href="meista.html">Meistä</a></p>
+      <p><a href="referenssit.html">Referenssit</a></p>
+      <p><a href="arvostelut.html">Arvostelut</a></p>
+      <p><a href="yhteystiedot.html">Yhteystiedot</a></p>
+      <p><a href="tietosuoja.html">Tietosuoja</a></p>
 
       <p>
-        <a href="palvelut.html">
-          Palvelut
-        </a>
-      </p>
 
-      <p>
-        <a href="yhteystiedot.html">
-          Yhteystiedot
-        </a>
-      </p>
+        <button
+          id="jopu-cookie-settings"
+          type="button"
+          style="background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0;">
 
-      <p>
-        <a href="tietosuoja.html">
-          Tietosuoja
-        </a>
+          Evästeasetukset
+
+        </button>
+
       </p>
 
     </div>
 
   </div>
 
+  <p style="text-align:center;padding:16px;font-size:14px;">
+
+    JOPU Rakennus Oy | Y-tunnus: 3663775-9
+
+  </p>
+
 </footer>
+
+<!-- Evästeasetukset -->
+
+<section
+  id="jopu-consent"
+  aria-label="Evästeasetukset"
+  hidden
+  style="position:fixed;bottom:15px;left:15px;right:15px;max-width:600px;margin:auto;background:#14191d;color:#fff;border:1px solid #ffcf24;border-radius:12px;padding:22px;z-index:99999;box-shadow:0 8px 30px #0008;">
+
+  <h3 style="color:#ffcf24;margin:0 0 10px;">
+    Evästeasetukset
+  </h3>
+
+  <p style="font-size:14px;line-height:1.6;">
+
+    Käytämme suostumuksellasi Google Ads -seurantaa
+    mainontamme tehokkuuden ja yhteydenottojen
+    mittaamiseen. Voit hyväksyä tai hylätä seurannan.
+
+  </p>
+
+  <p>
+
+    <a href="tietosuoja.html" style="color:#ffcf24;">
+      Lue tietosuojaseloste
+    </a>
+
+  </p>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+
+    <button
+      id="jopu-consent-accept"
+      type="button"
+      style="flex:1;background:#ffcf24;color:#111;border:0;padding:13px;border-radius:6px;font-weight:700;cursor:pointer;">
+
+      Hyväksy
+
+    </button>
+
+    <button
+      id="jopu-consent-reject"
+      type="button"
+      style="flex:1;background:#ffcf24;color:#111;border:0;padding:13px;border-radius:6px;font-weight:700;cursor:pointer;">
+
+      Hylkää
+
+    </button>
+
+  </div>
+
+</section>
+
+<script>
+
+  const consentBox =
+    document.getElementById('jopu-consent');
+
+  const consentStatus =
+    document.getElementById('jopu-consent-status');
+
+  let savedConsent = null;
+
+  try{
+
+    savedConsent =
+      localStorage.getItem('jopu_ads_consent');
+
+  }catch(e){}
+
+  function updateConsentStatus(){
+
+    if(savedConsent === 'yes'){
+
+      consentStatus.textContent =
+        'Nykyinen valintasi: Mainonnan mittaus hyväksytty.';
+
+    }else if(savedConsent === 'no'){
+
+      consentStatus.textContent =
+        'Nykyinen valintasi: Mainonnan mittaus hylätty.';
+
+    }else{
+
+      consentStatus.textContent =
+        'Et ole vielä valinnut mainonnan mittausasetuksia.';
+
+    }
+
+  }
+
+  updateConsentStatus();
+
+  if(savedConsent !== 'yes' && savedConsent !== 'no'){
+
+    consentBox.hidden = false;
+
+  }
+
+  function saveConsent(allow){
+
+    savedConsent = allow ? 'yes' : 'no';
+
+    try{
+
+      localStorage.setItem(
+        'jopu_ads_consent',
+        savedConsent
+      );
+
+    }catch(e){}
+
+    jopuAdsConsent(allow);
+
+    consentBox.hidden = true;
+
+    updateConsentStatus();
+
+  }
+
+  document
+    .getElementById('jopu-consent-accept')
+    .addEventListener('click',function(){
+
+      saveConsent(true);
+
+    });
+
+  document
+    .getElementById('jopu-consent-reject')
+    .addEventListener('click',function(){
+
+      saveConsent(false);
+
+    });
+
+  document
+    .getElementById('jopu-cookie-settings')
+    .addEventListener('click',function(){
+
+      consentBox.hidden = false;
+
+    });
+
+  document
+    .getElementById('jopu-open-consent')
+    .addEventListener('click',function(){
+
+      consentBox.hidden = false;
+
+    });
+
+  // Google Ads -yhteydenottokonversiot
+
+  document.addEventListener('click',function(event){
+
+    const link = event.target.closest('a[href]');
+
+    if(!link || !jopuAdsAllowed || event.defaultPrevented) return;
+
+    const href = link.getAttribute('href');
+
+    let conversion = null;
+
+    if(/^tel:/i.test(href)){
+
+      conversion = {
+        send_to:'AW-18414126629/BFU8CPf0rswdEKWMxcxE',
+        value:1.0,
+        currency:'EUR'
+      };
+
+    }else if(/^mailto:/i.test(href)){
+
+      conversion = {
+        send_to:'AW-18414126629/BsohCP30rswdEKWMxcxE'
+      };
+
+    }else if(/^https:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)(\/|$)/i.test(href)){
+
+      conversion = {
+        send_to:'AW-18414126629/XC0ECPr0rswdEKWMxcxE'
+      };
+
+    }
+
+    if(!conversion) return;
+
+    if(link.target === '_blank' ||
+       event.ctrlKey ||
+       event.metaKey ||
+       event.shiftKey ||
+       event.altKey){
+
+      gtag('event','conversion',conversion);
+
+      return;
+
+    }
+
+    event.preventDefault();
+
+    let navigated = false;
+
+    function navigate(){
+
+      if(navigated) return;
+
+      navigated = true;
+
+      window.location.href = link.href;
+
+    }
+
+    conversion.event_callback = navigate;
+
+    conversion.event_timeout = 800;
+
+    setTimeout(navigate,900);
+
+    gtag('event','conversion',conversion);
+
+  });
+
+</script>
 
 <script src="app.js"></script>
 
