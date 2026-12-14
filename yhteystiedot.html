@@ -841,31 +841,13 @@ try { if(localStorage.getItem('jopu_ads_consent')==='yes') jopuAdsConsent(true);
       <form
         class="form"
         id="contactForm"
-        action="https://formsubmit.co/jopurakennus@gmail.com"
+        action="/api/contact"
         method="POST"
       >
 
         <input
-          type="hidden"
-          name="_subject"
-          value="Uusi tarjouspyyntö - JOPU Rakennus"
-        >
-
-        <input
-          type="hidden"
-          name="_next"
-          value="https://jopurakennus.fi/kiitos.html"
-        >
-
-        <input
-          type="hidden"
-          name="_template"
-          value="table"
-        >
-
-        <input
           type="text"
-          name="_honey"
+          name="website"
           style="display:none"
           tabindex="-1"
           autocomplete="off"
@@ -1033,9 +1015,10 @@ try { if(localStorage.getItem('jopu_ads_consent')==='yes') jopuAdsConsent(true);
           Lähetä maksuton tarjouspyyntö →
         </button>
 
+        <p id="contact-status" role="status" aria-live="polite" style="color:#ffcf24"></p>
         <p class="form-notice">
           Tarjouspyyntö on maksuton eikä sido tilaukseen.
-          Lomakkeen tiedot toimitetaan FormSubmit-palvelun
+          Lomakkeen tiedot toimitetaan Resend-palvelun
           kautta JOPU Rakennus Oy:lle tarjouspyynnön
           käsittelyä varten.
         </p>
@@ -1348,6 +1331,43 @@ try { if(localStorage.getItem('jopu_ads_consent')==='yes') jopuAdsConsent(true);
     data.event_timeout=700;
     setTimeout(proceed,800);
     gtag('event','conversion',data);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  const form=document.getElementById('contactForm');
+  const button=form.querySelector('button[type="submit"]');
+  const status=document.getElementById('contact-status');
+  const original=button.textContent;
+  let busy=false;
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(busy || !form.reportValidity()) return;
+    busy=true; button.disabled=true;
+    button.textContent='Lähetetään...';
+    status.textContent='Odota hetki.';
+    const value=id=>document.getElementById(id).value.trim();
+    try {
+      const response=await fetch('/api/contact',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name:value('name'),phone:value('phone'),email:value('email'),location:value('city'),customer:value('customer'),service:value('service'),size:value('size'),schedule:value('timing'),message:value('message'),privacy:document.getElementById('privacy').checked,website:form.elements.website.value})
+      });
+      const result=await response.json();
+      if(!response.ok || result.success!==true) throw new Error(result.error || 'Lähetys epäonnistui.');
+    } catch(error){
+      status.textContent='Lähetys epäonnistui tai vahvistusta ei saatu. Yritä uudelleen tai soita 040 046 4551.';
+      busy=false; button.disabled=false; button.textContent=original;
+      return;
+    }
+    status.textContent='Tarjouspyyntö lähetetty!';
+    let redirected=false;
+    const finish=()=>{if(!redirected){redirected=true;window.location.assign('/kiitos.html');}};
+    if(typeof jopuAdsAllowed!=='undefined' && jopuAdsAllowed){
+      setTimeout(finish,1500);
+      try { gtag('event','conversion',{send_to:'AW-18414126629/rhUECK35tcwdEKWMxcxE',value:0,currency:'EUR',event_callback:finish,event_timeout:1200}); } catch(e){finish();}
+    } else finish();
   });
 })();
 </script>
