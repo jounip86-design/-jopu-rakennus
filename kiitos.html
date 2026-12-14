@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
 
-  <title>Kiitos tarjouspyynnöstä | JOPU Rakennus</title>
+  <title>Kiitos tarjouspyynnöstä | JOPU Rakennus Oy</title>
 
   <meta name="description" content="Kiitos tarjouspyynnöstäsi. JOPU Rakennus ottaa sinuun yhteyttä mahdollisimman pian.">
 
@@ -30,7 +30,6 @@
 
     let jopuAdsLoaded = false;
     let jopuAdsAllowed = false;
-    let jopuLeadSent = false;
 
     function jopuAdsConsent(allow){
 
@@ -49,6 +48,12 @@
 
         jopuAdsLoaded = true;
 
+        gtag('js', new Date());
+
+        gtag('config', 'AW-18414126629', {
+          allow_ad_personalization_signals: false
+        });
+
         const script = document.createElement('script');
 
         script.async = true;
@@ -56,45 +61,7 @@
 
         document.head.appendChild(script);
 
-        gtag('js', new Date());
-
-        gtag('config', 'AW-18414126629', {
-          allow_ad_personalization_signals: false
-        });
-
       }
-
-      jopuTrackLead();
-    }
-
-    function jopuTrackLead(){
-
-      if(!jopuAdsAllowed || jopuLeadSent) return;
-
-      let fromFormSubmit = false;
-
-      try {
-        const ref = new URL(document.referrer);
-        fromFormSubmit =
-          ref.hostname === 'formsubmit.co' ||
-          ref.hostname.endsWith('.formsubmit.co');
-      } catch(e){}
-
-      if(!fromFormSubmit) return;
-
-      const navigation =
-        performance.getEntriesByType('navigation')[0];
-
-      if(navigation &&
-         (navigation.type === 'reload' ||
-          navigation.type === 'back_forward')) return;
-
-      jopuLeadSent = true;
-
-      gtag('event', 'conversion', {
-        send_to: 'AW-18414126629/rhUECK35tcwdEKWMxcxE'
-      });
-
     }
 
     try {
@@ -106,7 +73,7 @@
 
   <!-- Vercel Analytics -->
   <script>
-    window.va = window.va || function () {
+    window.va = window.va || function(){
       (window.vaq = window.vaq || []).push(arguments);
     };
   </script>
@@ -128,7 +95,7 @@
       </span>
     </a>
 
-    <nav class="links">
+    <nav class="links" aria-label="Päävalikko">
       <a href="index.html">Etusivu</a>
       <a href="palvelut.html">Palvelut</a>
       <a href="referenssit.html">Referenssit</a>
@@ -141,13 +108,18 @@
       Pyydä tarjous →
     </a>
 
-    <button class="hamb" aria-label="Avaa valikko">
+    <button
+      class="hamb"
+      type="button"
+      aria-label="Avaa valikko"
+      aria-expanded="false"
+      aria-controls="mobile-menu">
       ☰
     </button>
 
   </div>
 
-  <div class="mobile-menu">
+  <div class="mobile-menu" id="mobile-menu">
     <a href="index.html">Etusivu</a>
     <a href="palvelut.html">Palvelut</a>
     <a href="referenssit.html">Referenssit</a>
@@ -163,11 +135,27 @@
 <section class="subhero">
   <div class="container">
 
-    <div class="eyebrow">
-      Tarjouspyyntö vastaanotettu
+    <div style="
+      width:76px;
+      height:76px;
+      border-radius:50%;
+      background:#ffcf24;
+      color:#111;
+      display:grid;
+      place-items:center;
+      font-size:42px;
+      font-weight:900;
+      margin-bottom:25px;">
+      ✓
     </div>
 
-    <h1>Kiitos yhteydenotosta!</h1>
+    <div class="eyebrow">
+      KIITOS YHTEYDENOTOSTA
+    </div>
+
+    <h1>
+      Kiitos <span style="color:#ffcf24;">tarjouspyynnöstä!</span>
+    </h1>
 
     <p class="lead">
       Tarjouspyyntösi on lähetetty.
@@ -193,7 +181,7 @@
   <div class="container">
 
     <div class="eyebrow">
-      JOPU Rakennus
+      JOPU RAKENNUS OY
     </div>
 
     <h2>Mitä tapahtuu seuraavaksi?</h2>
@@ -203,6 +191,95 @@
       antamaasi puhelinnumeroon tai sähköpostiosoitteeseen.
       Tarvittaessa sovimme kohteen tarkemmasta läpikäynnistä.
     </p>
+
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+      margin-top:30px;">
+
+      <article style="
+        background:#14191d;
+        border:1px solid #343a40;
+        border-radius:12px;
+        padding:25px;">
+
+        <h3 style="color:#ffcf24;">
+          1. Tarjouspyynnön käsittely
+        </h3>
+
+        <p>
+          Tutustumme remonttitarpeeseesi ja antamiisi tietoihin.
+        </p>
+
+      </article>
+
+      <article style="
+        background:#14191d;
+        border:1px solid #343a40;
+        border-radius:12px;
+        padding:25px;">
+
+        <h3 style="color:#ffcf24;">
+          2. Yhteydenotto
+        </h3>
+
+        <p>
+          Otamme sinuun yhteyttä ja sovimme tarvittaessa
+          maksuttomasta kartoituksesta.
+        </p>
+
+      </article>
+
+      <article style="
+        background:#14191d;
+        border:1px solid #343a40;
+        border-radius:12px;
+        padding:25px;">
+
+        <h3 style="color:#ffcf24;">
+          3. Tarjous
+        </h3>
+
+        <p>
+          Laadimme tarjouksen sovitun työn sisällön mukaisesti.
+          Tarjouksen pyytäminen ei sido tilaukseen.
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <h2>Odotellessasi voit tutustua töihimme</h2>
+
+    <p class="lead">
+      Katso toteuttamiamme remontteja ja asiakkaidemme kokemuksia.
+    </p>
+
+    <div class="actions">
+
+      <a class="btn" href="referenssit.html">
+        Katso referenssit →
+      </a>
+
+      <a class="btn dark" href="arvostelut.html">
+        Asiakasarvostelut →
+      </a>
+
+      <a class="btn dark"
+         href="https://wa.me/358400464551"
+         target="_blank"
+         rel="noopener noreferrer">
+        WhatsApp
+      </a>
+
+    </div>
 
   </div>
 </section>
@@ -223,15 +300,15 @@
         </span>
       </a>
 
-      <p>
-        Rakentamista ja remontointia Turun seudulla.
-      </p>
+      <p>JOPU Rakennus Oy</p>
+      <p>Y-tunnus: 3663775-9</p>
+      <p>20 vuoden rakennusalan kokemus.</p>
 
     </div>
 
     <div>
 
-      <h4>Yhteys</h4>
+      <h4>Yhteystiedot</h4>
 
       <p>
         <a href="tel:+358400464551">
@@ -245,38 +322,39 @@
         </a>
       </p>
 
-      <p>Turku</p>
+      <p>Turku, Varsinais-Suomi</p>
+
+      <p>
+        <a href="https://wa.me/358400464551"
+           target="_blank"
+           rel="noopener noreferrer">
+          WhatsApp
+        </a>
+      </p>
 
     </div>
 
     <div>
 
-      <h4>Palvelualue</h4>
-      <p>Turku ja lähialueet</p>
+      <h4>Palvelut</h4>
+
+      <p><a href="sisaremontit.html">Sisäremontit</a></p>
+      <p><a href="tasoitustyot.html">Tasoitustyöt</a></p>
+      <p><a href="sisamaalaus.html">Sisämaalaus</a></p>
+      <p><a href="ulkomaalaus.html">Ulkomaalaus</a></p>
+      <p><a href="kattomaalaus.html">Kattomaalaus</a></p>
 
     </div>
 
     <div>
 
-      <h4>Sivut</h4>
+      <h4>Yritys</h4>
 
-      <p>
-        <a href="palvelut.html">
-          Palvelut
-        </a>
-      </p>
-
-      <p>
-        <a href="referenssit.html">
-          Referenssit
-        </a>
-      </p>
-
-      <p>
-        <a href="tietosuoja.html">
-          Tietosuoja
-        </a>
-      </p>
+      <p><a href="meista.html">Meistä</a></p>
+      <p><a href="referenssit.html">Referenssit</a></p>
+      <p><a href="arvostelut.html">Arvostelut</a></p>
+      <p><a href="yhteystiedot.html">Yhteystiedot</a></p>
+      <p><a href="tietosuoja.html">Tietosuoja</a></p>
 
       <p>
         <button
@@ -290,6 +368,10 @@
     </div>
 
   </div>
+
+  <p style="text-align:center;padding:16px;font-size:14px;">
+    JOPU Rakennus Oy | Y-tunnus: 3663775-9
+  </p>
 
 </footer>
 
@@ -385,7 +467,9 @@
       consentBox.hidden = false;
     });
 
-  // Google Ads -yhteydenottokonversiot
+  // Google Ads -yhteydenottokonversiot.
+  // Tarjouspyyntökonversio kirjataan yhteystietosivulla
+  // vasta onnistuneen API-lähetyksen jälkeen.
 
   document.addEventListener('click', function(event){
 
@@ -396,7 +480,7 @@
     const href = link.getAttribute('href');
     let conversion = null;
 
-    if(href.startsWith('tel:')){
+    if(/^tel:/i.test(href)){
 
       conversion = {
         send_to: 'AW-18414126629/BFU8CPf0rswdEKWMxcxE',
@@ -404,13 +488,13 @@
         currency: 'EUR'
       };
 
-    } else if(href.startsWith('mailto:')){
+    } else if(/^mailto:/i.test(href)){
 
       conversion = {
         send_to: 'AW-18414126629/BsohCP30rswdEKWMxcxE'
       };
 
-    } else if(/^https:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(href)){
+    } else if(/^https:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)(\/|$)/i.test(href)){
 
       conversion = {
         send_to: 'AW-18414126629/XC0ECPr0rswdEKWMxcxE'
@@ -440,16 +524,16 @@
       if(navigated) return;
 
       navigated = true;
-      window.location.href = href;
+      window.location.href = link.href;
 
     }
 
     conversion.event_callback = navigate;
     conversion.event_timeout = 800;
 
-    gtag('event', 'conversion', conversion);
+    setTimeout(navigate, 900);
 
-    setTimeout(navigate, 800);
+    gtag('event', 'conversion', conversion);
 
   });
 
