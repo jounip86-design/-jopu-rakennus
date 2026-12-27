@@ -1,0 +1,27 @@
+/* JOPU Rakennuksen täydentävät palvelu- ja alueoppaat */
+.seo-page{background:#0b0e10;color:#f5f5f5}
+.seo-hero{padding:90px 0 78px;background:linear-gradient(90deg,rgba(6,9,12,.98),rgba(6,9,12,.75)),var(--seo-hero-image,linear-gradient(135deg,#151b1f,#30383d));background-position:center;background-size:cover}
+.seo-hero h1{max-width:920px;margin:14px 0 20px;font-size:clamp(38px,5.5vw,65px);line-height:1.08;letter-spacing:-1.3px;overflow-wrap:break-word}
+.seo-hero p{max-width:780px;font-size:19px;color:#e3e7e9;line-height:1.7}
+.seo-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+.seo-outline{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border:1px solid #7d858b;border-radius:7px;color:white;font-weight:750;background:rgba(9,12,14,.5)}
+.seo-outline:hover,.seo-outline:focus-visible{border-color:#ffcf24;color:#ffcf24}
+.seo-breadcrumb{padding:20px 0;color:#bdc4c9;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seo-breadcrumb a,.seo-page .seo-section a{color:#ffcf24;font-weight:750}
+.seo-section{padding:58px 0}
+.seo-alternate{background:#101518;border-block:1px solid #30383d}
+.seo-section h2,.seo-cta h2{font-size:clamp(28px,3.7vw,41px);line-height:1.15;letter-spacing:-.4px;margin:0 0 22px;max-width:920px}
+.seo-section p,.seo-cta p{max-width:850px;line-height:1.7;color:#c5cbd0;font-size:17px}
+.seo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.seo-tile{background:#161b1f;border:1px solid #343c42;border-radius:10px;padding:24px;min-width:0;display:flex;flex-direction:column}
+.seo-tile h3{margin:0 0 12px;color:#f5f5f5;font-size:21px;line-height:1.24}
+.seo-tile p{margin:0 0 14px;flex:1}
+.seo-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.seo-links a{padding:15px 19px;border:1px solid #343c42;background:#161b1f;border-radius:8px}
+.seo-links a:hover,.seo-links a:focus-visible{border-color:#ffcf24}
+.seo-faq details{max-width:900px;padding:17px 0;border-bottom:1px solid #343c42}
+.seo-faq summary{font-weight:750;cursor:pointer}
+.seo-faq details p{margin-bottom:0}
+.seo-cta{padding:58px 0;background:linear-gradient(90deg,rgba(6,9,12,.97),rgba(6,9,12,.62)),url('cta.jpg') center/cover}
+@media(max-width:850px){.seo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.seo-hero{padding:62px 0 48px}.seo-hero p{font-size:17px}.seo-section,.seo-cta{padding:42px 0}.seo-grid,.seo-links{grid-template-columns:1fr}.seo-actions>a{width:100%;text-align:center}.seo-tile{padding:20px}}
