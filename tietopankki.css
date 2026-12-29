@@ -4,7 +4,7 @@
 .guide-page .guide-breadcrumb{padding:18px 0;color:#bfc5cb;font-size:14px;overflow-wrap:anywhere}
 .guide-breadcrumb a,.guide-article a,.guide-aside a,.guide-back,.guide-more{color:#ffcf24;text-decoration:underline;text-underline-offset:3px}
 .guide-heading,.guide-hub-hero{padding:48px 0 42px;border-block:1px solid #30363b;background:linear-gradient(110deg,#161c21,#0c1012)}
-.guide-hub-hero{background:linear-gradient(90deg,rgba(7,10,12,.95),rgba(7,10,12,.72)),url('hero.jpg') center/cover;padding:80px 0}
+.guide-hub-hero{background:linear-gradient(90deg,rgba(7,10,12,.95),rgba(7,10,12,.72)),url('IMG_3192.jpeg') center 55%/cover;padding:80px 0}
 .guide-heading h1,.guide-hub-hero h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.7px;line-height:1.13;max-width:970px;margin:12px 0 18px}
 .guide-lead{font-size:clamp(17px,2vw,20px);color:#e0e5e8;max-width:860px;margin:0 0 18px}
 .guide-byline,.guide-small,.guide-photo figcaption{font-size:14px;color:#c5cbd0}
@@ -30,7 +30,7 @@
 .guide-categories{display:flex;gap:10px;flex-wrap:wrap;padding:25px 0}
 .guide-categories a{padding:9px 16px;border:1px solid #414a50;border-radius:6px;color:#f4f4f4}.guide-categories a:hover{border-color:#ffcf24}
 .guide-group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}.guide-group-head p{margin:0;color:#c6cdd0}
-.guide-cta{background:linear-gradient(90deg,rgba(7,10,12,.95),rgba(7,10,12,.76)),url('cta.jpg') center/cover;padding:55px 0}.guide-cta p{max-width:760px;color:#e2e5e7}
+.guide-cta{background:linear-gradient(110deg,#161c21,#0c1012);padding:55px 0}.guide-cta p{max-width:760px;color:#e2e5e7}
 .guide-footer{border-top:1px solid #333}.guide-footer .company{text-align:center}.guide-footer p{line-height:1.5}
 .guide-calculator{margin:24px 0;scroll-margin-top:110px}.guide-calculator h3{font-size:23px;margin:0 0 10px}.guide-fields{display:grid;grid-template-columns:1fr;gap:14px;margin:20px 0}.guide-fields label{font-weight:650;font-size:15px}.guide-fields input{display:block;width:100%;padding:12px;margin-top:5px;border:1px solid #73808b;border-radius:6px;font:inherit;background:#f8fafb;color:#111;min-height:44px}
 .guide-result{border-top:1px solid #444d54;margin:22px 0 14px;padding-top:18px;display:grid;gap:4px}.guide-result output{font-size:clamp(32px,5vw,42px);line-height:1.25;font-weight:850;color:#ffcf24}.guide-result small{color:#c6cdd0}
