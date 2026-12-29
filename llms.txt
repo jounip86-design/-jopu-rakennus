@@ -33,6 +33,26 @@
 - [Rakennusalan aliurakointi](https://www.jopurakennus.fi/aliurakointi.html): JOPU Rakennus Oy tarjoaa tasoitus-, maalaus- ja viimeistelytöitä aliurakointina rakennusliikkeille Turun seudulla. Kysy saatavuutta ja urakkatarjousta.
 - [Palvelualueet](https://www.jopurakennus.fi/palvelualueet.html): JOPU Rakennus palvelee Turussa, Kaarinassa, Raisiossa, Naantalissa, Liedossa, Ruskolla, Maskussa ja muualla Varsinais-Suomessa. Tutustu palveluihin ja pyydä tarjous.
 
+## Tietopankki
+
+- [Remontti- ja maalausoppaat](https://www.jopurakennus.fi/tietopankki.html): Viisi aihekokonaisuutta, kustannuslaskentaa ja tarjousvertailua.
+- [Peltikaton maalauksen hinta 2027 – laskuri ja tarjousvertailu](https://www.jopurakennus.fi/peltikaton-maalauksen-hinta.html): Laske peltikaton huoltomaalauksen budjetti eri neliöhinnoilla. Katso, mitkä työvaiheet vaikuttavat hintaan Turun seudulla.
+- [Miksi peltikatto ruostuu ja milloin se kannattaa maalata?](https://www.jopurakennus.fi/peltikaton-ruoste-ja-huoltomaalaus.html): Tunnista peltikaton kulumisen merkit ja selvitä, milloin huoltomaalaus riittää. Käytännön opas kodin omistajalle.
+- [Peltikaton maalaus vai kattoremontti – milloin kumpi kannattaa?](https://www.jopurakennus.fi/peltikaton-maalaus-vai-kattoremontti.html): Vertaa peltikaton pesua, huoltomaalausta ja vesikaton uusimista. Päätä kunnon, ei vain hinnan perusteella.
+- [Kattomaalaus kesällä 2027 – aikataulu ja tarjouspyynnön muistilista](https://www.jopurakennus.fi/kattomaalauksen-aikataulu-ja-tarjous.html): Milloin kattomaalaus kannattaa varata? Katso työn aikatauluun vaikuttavat vaiheet ja tiedot, joita kattomaalaustarjous tarvitsee.
+- [Ylitasoituksen hinta per m² – seinäpinta-ala ja työn laajuus](https://www.jopurakennus.fi/ylitasoituksen-hinta.html): Laske tasoitettavan seinäpinnan neliöt ja vertaile tasoitustarjouksia. Katso esimerkki 100 m² seinäpinnasta.
+- [Verkkotasoitus vai ylitasoitus – mitä eroa työmenetelmillä on?](https://www.jopurakennus.fi/verkkotasoitus-vai-ylitasoitus.html): Mitä harkkoseinien verkotus tarkoittaa? Vertaa paikkatasoitusta, ylitasoitusta ja verkotusta ennen maalausta.
+- [Ruiskutasoitus vai käsin tasoitus – kumpi sopii sinun kohteeseesi?](https://www.jopurakennus.fi/ruiskutasoitus-vai-kasin-tasoitus.html): Vertaa ruiskulla ja lastalla tehtävää tasoitusta, työmaaolosuhteita ja viimeistelyä.
+- [Epätasaisen seinän tasoitus ennen maalausta – halkeamat, tapetti ja levysaumat](https://www.jopurakennus.fi/seinan-tasoitus-ennen-maalausta.html): Selvitä, milloin maalaus tarvitsee paikkatasoituksen tai koko pinnan tasoituksen. Opas vanhoihin seiniin ja kipsilevyille.
+- [Talon ulkomaalauksen hinta 2027 – mitä tarjous sisältää?](https://www.jopurakennus.fi/talon-ulkomaalauksen-hinta.html): Talon maalaushintaan vaikuttavat pinta-ala, korkeus, vanhan maalin kunto ja työvaiheet. Katso maalausurakan laskentaesimerkki.
+- [Ulkomaali hilseilee – milloin maalata ja miten valita oikea maali?](https://www.jopurakennus.fi/puutalon-ulkomaalaus-ja-maalin-valinta.html): Vanhan puutalon maalipinnan arviointi, öljy- ja vesiohenteisen maalin vertailu ja ulkomaalauksen ajankohta.
+- [Paljonko kaksion maalaus maksaa Turussa?](https://www.jopurakennus.fi/kaksion-maalauksen-hinta.html): Mitä kaksion maalaus maksaa? Laske maalattavat seinät ja vertaa työn, tarvikkeiden ja pohjatöiden erittelyä.
+- [Pintaremontti vai täysremontti – mitä 70 m² asunnon remontti sisältää?](https://www.jopurakennus.fi/pintaremontti-vai-taysremontti.html): Vertaa pintaremonttia ja laajempaa huoneistoremonttia. Suunnittele 70 neliön asunnon budjetti työvaiheittain.
+- [Miten valita hyvä maalausliike Turussa? Tarjousten vertailu](https://www.jopurakennus.fi/maalausliikkeen-valinta.html): Tarkista maalausliikkeen referenssit, tarjous, työn sisältö, yritystiedot ja asiakaskokemukset ennen tilaamista.
+- [Taloyhtiön maalausurakan kilpailutus Turun seudulla](https://www.jopurakennus.fi/taloyhtion-maalausurakan-kilpailutus.html): Isännöitsijän ja hallituksen muistilista maalausurakan tarjouspyyntöön, asukasviestintään ja työn vastaanottoon.
+- [Tasoitus- ja maalaustöiden aliurakointi Turussa – mitä tarjouspyyntöön?](https://www.jopurakennus.fi/tasoitus-ja-maalaus-aliurakan-tarjouspyynto.html): Rakennusliikkeen käytännön muistilista tasoite- ja maalausaliurakan rajaukseen, määrälaskentaan ja työvaiheiden sopimiseen.
+- [Kotitalousvähennys maalaus- ja remonttitöissä 2027](https://www.jopurakennus.fi/kotitalousvahennys-maalaus-2027.html): Vuoden 2027 kotitalousvähennys: työn osuus 40 %, henkilökohtainen enimmäismäärä 2 100 € ja omavastuu 150 €. Laskentaesimerkit.
+
 ## Muut palvelut
 
 - Terassien rakentaminen ja kunnostaminen
